@@ -1,0 +1,42 @@
++-----------------------------------------------------------------------------------+
+|                                  CLIENT LAYER                                     |
+|   [ Next.js Web UI (Shadcn + TanStack) ]      [ Teliv CLI / CI-CD Webhooks ]      |
++------------------------------------+----------------------------------------------+
+                                     | HTTPS / REST / WebSockets (Live Job Status)
+                                     v
++-----------------------------------------------------------------------------------+
+|                           API & CONTROL PLANE (FastAPI)                           |
+|  +-----------------+  +-------------------+  +---------------+  +--------------+  |
+|  | Connection Mgr  |  | Test & Suite CRUD |  | Scheduler API |  | Auth & RBAC  |  |
+|  | (AES-256-GCM)   |  | (Recon + DQ Jobs) |  | (Cron/Manual) |  | (JWT / SSO)  |  |
+|  +-----------------+  +-------------------+  +---------------+  +--------------+  |
++------------------------------------+----------------------------------------------+
+                                     |
+                    +----------------+----------------+
+                    v                                 v
++---------------------------------------+   +---------------------------------------+
+|      ORCHESTRATION & SCHEDULING       |   |         METADATA & RESULT STORE       |
+|  - Redis (Message Broker & State)     |   |  - PostgreSQL:                        |
+|  - Celery Beat (Cron Scheduler)       |   |    * Encrypted Connections            |
+|  - Celery Workers:                    |   |    * Test Cases, Suites, Schedules    |
+|    * Sequential Mode (Celery Chain)   |   |    * Run History & Summary KPIs       |
+|    * Parallel Mode (Celery Group)     |   |  - Object Storage (S3/ADLS/Local):    |
++-------------------+-------------------+   |    * Mismatch & DQ Failure Parquets   |
+                    |                       +---------------------------------------+
+                    v
++-----------------------------------------------------------------------------------+
+|                        EXECUTION ENGINE (Python + DuckDB)                         |
+|  +------------------------+  +------------------------+  +---------------------+  |
+|  | Reconciliation Engine  |  |  Data Quality Engine   |  |  Metadata Validator |  |
+|  | - Two-Pass Hash Diff   |  |  - Null / Unique / Avg |  |  [UPCOMING PHASE 2] |  |
+|  | - Key & Orphan Checks  |  |  - Regex / Range / SQL |  |  - Schema Drift     |  |
+|  | - Cell-to-Cell Diff    |  |  - Threshold Pass/Fail |  |  - Type/Len Checks  |  |
+|  +------------------------+  +------------------------+  +---------------------+  |
++------------------------------------+----------------------------------------------+
+                                     |
++-----------------------------------------------------------------------------------+
+|                       UNIFIED CONNECTOR LAYER (Zero Plain-Text)                   |
+|   [ ADBC (Columnar) ]       [ Cloud/Local Files ]        [ JDBC Bridge Worker ]   |
+|   Snowflake, BigQuery,      S3, ADLS Gen2, GCS,          Legacy Oracle, DB2,      |
+|   Postgres, Databricks      Parquet, CSV, JSON           Teradata, SQL Server     |
++-----------------------------------------------------------------------------------+

@@ -1,0 +1,107 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: teliv-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-teliv}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-teliv_dev_change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-teliv}
+    ports:
+      - "5432:5432"
+    volumes:
+      - teliv_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-teliv} -d ${POSTGRES_DB:-teliv}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: teliv-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - teliv_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: teliv-backend
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-teliv}:${POSTGRES_PASSWORD:-teliv_dev_change_me}@postgres:5432/${POSTGRES_DB:-teliv}
+      REDIS_URL: redis://redis:6379/0
+      USE_CELERY: "true"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data/parquet:/app/data/parquet
+      - ./data/duckdb_temp:/app/data/duckdb_temp
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  celery-worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: teliv-celery-worker
+    command: ["celery", "-A", "app.worker.celery_app", "worker", "--loglevel=info", "--concurrency=2"]
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-teliv}:${POSTGRES_PASSWORD:-teliv_dev_change_me}@postgres:5432/${POSTGRES_DB:-teliv}
+      REDIS_URL: redis://redis:6379/0
+      USE_CELERY: "true"
+    volumes:
+      - ./data/parquet:/app/data/parquet
+      - ./data/duckdb_temp:/app/data/duckdb_temp
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  celery-beat:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: teliv-celery-beat
+    command: ["celery", "-A", "app.worker.celery_app", "beat", "--loglevel=info"]
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-teliv}:${POSTGRES_PASSWORD:-teliv_dev_change_me}@postgres:5432/${POSTGRES_DB:-teliv}
+      REDIS_URL: redis://redis:6379/0
+      USE_CELERY: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: teliv-frontend
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  teliv_pg_data:
+  teliv_redis_data:

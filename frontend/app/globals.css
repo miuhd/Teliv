@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space), var(--font-jakarta), sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --teliv-canvas: #070917;
+  --teliv-royal: #1d4ed8;
+  --teliv-violet: #7c3aed;
+}
+
+/* Pure CSS 3D liquid silk aurora mesh — zero WebGL/shader overhead for 60fps tables */
+.teliv-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #070917;
+  background-image:
+    radial-gradient(ellipse 72% 56% at 14% 12%, rgba(29, 78, 216, 0.36), transparent 62%),
+    radial-gradient(ellipse 68% 58% at 86% 18%, rgba(124, 58, 237, 0.34), transparent 60%),
+    radial-gradient(ellipse 80% 45% at 52% 96%, rgba(49, 46, 129, 0.42), transparent 65%),
+    radial-gradient(ellipse 46% 36% at 62% 48%, rgba(168, 85, 247, 0.14), transparent 70%);
+}
+
+.teliv-silk-ribbon {
+  position: fixed;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    conic-gradient(
+      from 215deg at 54% 46%,
+      transparent 0deg,
+      rgba(29, 78, 216, 0.18) 65deg,
+      rgba(124, 58, 237, 0.22) 140deg,
+      rgba(192, 132, 252, 0.11) 195deg,
+      transparent 265deg
+    );
+  filter: blur(72px);
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.glass-surface {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(3, 6, 23, 0.55);
+}
+
+.glass-dense {
+  background: rgba(2, 6, 23, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(3, 6, 23, 0.65);
+}
+
+.tabular-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom dark scrollbar matching canvas */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(7, 9, 23, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}

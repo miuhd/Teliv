@@ -1,0 +1,46 @@
++-----------------------------------------------------------------------------------+
+|                        FRONTEND (Next.js + Tailwind + Shadcn)                     |
+|  [Glassmorphism 3D Aurora Shell] [Project Switcher] [Wizard] [Interactive Charts] |
++----------------------------------------+------------------------------------------+
+                                         | REST API + WebSockets (Live % Progress)
+                                         v
++-----------------------------------------------------------------------------------+
+|                        BACKEND CONTROL PLANE (FastAPI)                            |
+| [RBAC & Auth] [Project Scoping] [AES-256-GCM Vault] [Usage Analytics] [ALM API]   |
++-------------------+--------------------------------------------+------------------+
+                    |                                            |
+                    v                                            v
++---------------------------------------+   +---------------------------------------+
+|     ASYNC ORCHESTRATION (Celery)      |   |       METADATA & EVIDENCE STORE       |
+| - Redis Broker & Live Progress PubSub |   | - PostgreSQL (Users, Roles, Projects, |
+| - Celery Beat (Once/Daily/Weekly)     |   |   Encrypted Conns, Tests, Suites,     |
+| - Parallel (Group) / Sequential (Chain|   |   Audit Logs, Run KPIs)               |
++-------------------+-------------------+   | - Local/S3 Parquet (Diff Evidence)    |
+                    |                       +---------------------------------------+
+                    v
++-----------------------------------------------------------------------------------+
+|                     DUCKDB + ADBC EXECUTION ENGINE (Python)                       |
+|  [Two-Pass Hash Recon] [Count/Unique/Dup/Orphan/Null] [CSV/Excel/PDF Exporter]    |
+|                                                                                   |
+|  LIVE CONNECTORS: DuckDB Files (CSV/XLSX/JSON/GZ/DAT) + ADBC (Postgres, MSSQL,    |
+|                   MySQL, Oracle, Snowflake, BigQuery, Redshift, Databricks)       |
+|  HARDCODED STUBS: SAS7BDAT, XML, SAP HANA, qTest, Zephyr, Jenkins                 |
++-----------------------------------------------------------------------------------+
+
+
+---
+
+## 9. Recommended Antigravity Build Milestones
+
+Feed this specification into Antigravity using these 6 sequential milestones:
+1.  **Milestone 1 — Foundation, Projects & RBAC:** Scaffold FastAPI + Next.js + PostgreSQL + Redis + Docker Compose. Implement JWT Auth, `Users` & `Roles` RBAC tabs, `Projects` isolation, and Usage Analytics audit logging.
+2.  **Milestone 2 — Connections Hub (ADBC Live + Hardcoded Stubs):** Build AES-256-GCM credential encryption, the 4-category Connections UI, live DuckDB File + ADBC connectors (Postgres, MSSQL, Snowflake, BigQuery, MySQL, Oracle, Redshift), and hardcoded UI stubs for SAP HANA, SAS7BDAT, XML, qTest, Zephyr, and Jenkins.
+3.  **Milestone 3 — DuckDB Reconciliation Engine:** Implement the 6-stage validation pipeline (Count, Unique, Duplicates, Orphans, Two-Pass Hash Cell Mismatches, Nulls) with WebSocket progress broadcasting (`10% -> 100%`).
+4.  **Milestone 4 — Test Case Wizard:** Build the 3-box cascading Source/Target selector, auto/manual column mapper, PK selector, datatype rules, mapping doc uploader, filters (`STARTS WITH`, `ORDER BY`, `LIMIT`), Jira/ADO ticket verifier, and `Save` / `Save & Run`.
+5.  **Milestone 5 — Interactive Report Dashboard & Exports:** Build Run History, Match Accuracy % banner, clickable Recharts/ECharts charts (Duplicates, Orphans, Mismatches, 10-row Matched preview), CSV/Excel/PDF export, and Jira/ADO upload.
+6.  **Milestone 6 — Test Suites & Scheduler:** Build Parallel/Sequential Test Suites with Celery `group`/`chain`, `Once`/`Daily`/`Weekly` Celery Beat scheduling, and email report delivery.
+```eof
+
+I have generated the complete master specification in `teliv_enterprise_spec.md`, covering every module you requested—from multi-project isolation and RBAC to the exact live ADBC drivers versus Phase 1 hardcoded stubs.
+
+Would you like me to generate the **exact Milestone 1 copy-paste prompt** so you can drop this spec into Antigravity and start scaffolding the codebase right away?
